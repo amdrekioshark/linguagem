@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendendo a codar - Aprenda Linguagens de Programação</title>
+    <style>
+        :root {
+            --primary-color: #6e8efb;
+            --secondary-color: #a777e3;
+            --text-color: #333;
+            --bg-color: #f5f7fa;
+            --card-bg: #fff;
+            --code-bg: #2d2d2d;
+            --header-gradient: linear-gradient(135deg, #6e8efb, #a777e3);
+            --footer-bg: #2d2d2d;
+            --footer-text: #fff;
+            --tab-bg: #fff;
+            --tab-hover: #f0f5ff;
+            --border-color: #e1e4e8;
+        }
+
+        .dark-mode {
+            --text-color: #e6e6e6;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --code-bg: #1e1e1e;
+            --header-gradient: linear-gradient(135deg, #4a6cf7, #8a63d2);
+            --footer-bg: #1a1a1a;
+            --footer-text: #e6e6e6;
+            --tab-bg: #2d2d2d;
+            --tab-hover: #3d3d3d;
+            --border-color: #444;
+        }
+
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Botão de tema */
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Navegação por abas */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-input {
+            display: none;
+        }
+        
+        .tab-label {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            background: var(--tab-bg);
+            flex-grow: 1;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            color: var(--text-color);
+        }
+        
+        .tab-label:hover {
+            background: var(--tab-hover);
+        }
+        
+        .tab-input:checked + .tab-label {
+            background: var(--tab-bg);
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        #tab-html:checked ~ #content-html,
+        #tab-css:checked ~ #content-css,
+        #tab-js:checked ~ #content-js,
+        #tab-python:checked ~ #content-python,
+        #tab-sql:checked ~ #content-sql {
+            display: block;
+        }
+        
+        /* Cards de conteúdo */
+        .code-card {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .code-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .code-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-example {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .code-comment {
+            color: #75715e;
+        }
+        
+        .code-tag {
+            color: #f92672;
+        }
+        
+        .code-attr {
+            color: #a6e22e;
+        }
+        
+        .code-value {
+            color: #e6db74;
+        }
+
+        .code-keyword {
+            color: #66d9ef;
+        }
+
+        .code-function {
+            color: #fd971f;
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background: var(--footer-bg);
+            color: var(--footer-text);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .tab-label {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .code-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aprendendo a codar</h1>
+        <p>Aprenda linguagens de programação e seus códigos</p>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <input type="radio" id="tab-html" name="tabs" checked>
+            <label for="tab-html" class="tab-label">HTML</label>
+            
+            <input type="radio" id="tab-css" name="tabs">
+            <label for="tab-css" class="tab-label">CSS</label>
+            
+            <input type="radio" id="tab-js" name="tabs">
+            <label for="tab-js" class="tab-label">JavaScript</label>
+            
+            <input type="radio" id="tab-python" name="tabs">
+            <label for="tab-python" class="tab-label">Python</label>
+            
+            <input type="radio" id="tab-sql" name="tabs">
+            <label for="tab-sql" class="tab-label">SQL</label>
+            
+            <div id="content-html" class="tab-content">
+                <h2>HTML - Linguagem de Marcação de Hipertexto</h2>
+                <p>HTML é a base de toda página web, utilizada para estruturar o conteúdo.</p>
+                
+                <div class="code-card">
+                    <h3>&lt;html&gt;</h3>
+                    <p>Elemento raiz que engloba todo o conteúdo HTML da página.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;html&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-comment">&lt;!-- Todo o conteúdo da página --&gt;</span><br>
+                        <span class="code-tag">&lt;/html&gt;</span>
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>&lt;head&gt;</h3>
+                    <p>Contém metainformações sobre o documento, como título, links para CSS e scripts.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;head&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;title&gt;</span>Título da Página<span class="code-tag">&lt;/title&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;link</span> <span class="code-attr">rel=</span><span class="code-value">"stylesheet"</span> <span class="code-attr">href=</span><span class="code-value">"estilo.css"</span><span class="code-tag">&gt;</span><br>
+                        <span class="code-tag">&lt;/head&gt;</span>
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>&lt;body&gt;</h3>
+                    <p>Contém todo o conteúdo visível da página web.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;body&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-comment">&lt;!-- Conteúdo visível --&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;h1&gt;</span>Título Principal<span class="code-tag">&lt;/h1&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;p&gt;</span>Este é um parágrafo.<span class="code-tag">&lt;/p&gt;</span><br>
+                        <span class="code-tag">&lt;/body&gt;</span>
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>&lt;p&gt;</h3>
+                    <p>Define um parágrafo de texto.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;p&gt;</span>Este é um parágrafo de exemplo. Ele pode conter texto e outras tags inline.<span class="code-tag">&lt;/p&gt;</span>
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>&lt;a&gt;</h3>
+                    <p>Define um hyperlink para outras páginas ou recursos.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;a</span> <span class="code-attr">href=</span><span class="code-value">"https://www.exemplo.com"</span> <span class="code-attr">target=</span><span class="code-value">"_blank"</span><span class="code-tag">&gt;</span>Texto do Link<span class="code-tag">&lt;/a&gt;</span>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>&lt;img&gt;</h3>
+                    <p>Insere uma imagem na página.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;img</span> <span class="code-attr">src=</span><span class="code-value">"imagem.jpg"</span> <span class="code-attr">alt=</span><span class="code-value">"Descrição da imagem"</span> <span class="code-attr">width=</span><span class="code-value">"500"</span><span class="code-tag">&gt;</span>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>&lt;ul&gt; e &lt;li&gt;</h3>
+                    <p>Criam listas não ordenadas com itens.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;ul&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;li&gt;</span>Primeiro item<span class="code-tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;li&gt;</span>Segundo item<span class="code-tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;li&gt;</span>Terceiro item<span class="code-tag">&lt;/li&gt;</span><br>
+                        <span class="code-tag">&lt;/ul&gt;</span>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>&lt;div&gt;</h3>
+                    <p>Container genérico para agrupar elementos.</p>
+                    <div class="code-example">
+                        <span class="code-tag">&lt;div</span> <span class="code-attr">class=</span><span class="code-value">"container"</span><span class="code-tag">&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;h2&gt;</span>Título<span class="code-tag">&lt;/h2&gt;</span><br>
+                        &nbsp;&nbsp;<span class="code-tag">&lt;p&gt;</span>Conteúdo dentro da div.<span class="code-tag">&lt;/p&gt;</span><br>
+                        <span class="code-tag">&lt;/div&gt;</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-css" class="tab-content">
+                <h2>CSS - Folhas de Estilo em Cascata</h2>
+                <p>CSS é usado para estilizar e layout páginas web - desde cores e fontes até layouts complexos.</p>
+                
+                <div class="code-card">
+                    <h3>Seletores</h3>
+                    <p>Seletores são padrões usados para selecionar os elementos que você quer estilizar.</p>
+                    <div class="code-example">
+                        <span class="code-comment">/* Seleciona todos os elementos &lt;p&gt; */</span><br>
+                        p {<br>
+                        &nbsp;&nbsp;color: blue;<br>
+                        }<br><br>
+                        
+                        <span class="code-comment">/* Seleciona elementos com a classe "destaque" */</span><br>
+                        .destaque {<br>
+                        &nbsp;&nbsp;background-color: yellow;<br>
+                        }<br><br>
+                        
+                        <span class="code-comment">/* Seleciona o elemento com id "menu" */</span><br>
+                        #menu {<br>
+                        &nbsp;&nbsp;width: 100%;<br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Propriedades de Texto</h3>
+                    <p>CSS oferece diversas propriedades para estilizar texto.</p>
+                    <div class="code-example">
+                        p {<br>
+                        &nbsp;&nbsp;font-family: Arial, sans-serif;<br>
+                        &nbsp;&nbsp;font-size: 16px;<br>
+                        &nbsp;&nbsp;color: #333333;<br>
+                        &nbsp;&nbsp;text-align: justify;<br>
+                        &nbsp;&nbsp;line-height: 1.5;<br>
+                        &nbsp;&nbsp;text-transform: uppercase;<br>
+                        &nbsp;&nbsp;letter-spacing: 1px;<br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Box Model</h3>
+                    <p>O modelo de caixa é fundamental para layout no CSS.</p>
+                    <div class="code-example">
+                        .caixa {<br>
+                        &nbsp;&nbsp;width: 300px;<br>
+                        &nbsp;&nbsp;height: 200px;<br>
+                        &nbsp;&nbsp;padding: 20px;<br>
+                        &nbsp;&nbsp;border: 2px solid black;<br>
+                        &nbsp;&nbsp;margin: 30px;<br>
+                        &nbsp;&nbsp;background-color: #f0f0f0;<br>
+                        &nbsp;&nbsp;box-sizing: border-box; <span class="code-comment">/* Inclui padding e border na largura/altura */</span><br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Flexbox</h3>
+                    <p>Um modelo de layout unidimensional para organizar itens em linhas ou colunas.</p>
+                    <div class="code-example">
+                        .container {<br>
+                        &nbsp;&nbsp;display: flex;<br>
+                        &nbsp;&nbsp;justify-content: center; <span class="code-comment">/* Alinha horizontalmente */</span><br>
+                        &nbsp;&nbsp;align-items: center; <span class="code-comment">/* Alinha verticalmente */</span><br>
+                        &nbsp;&nbsp;flex-wrap: wrap; <span class="code-comment">/* Permite quebra de linha */</span><br>
+                        &nbsp;&nbsp;flex-direction: row; <span class="code-comment">/* Direção dos itens */</span><br>
+                        &nbsp;&nbsp;gap: 10px; <span class="code-comment">/* Espaço entre itens */</span><br>
+                        }
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Grid Layout</h3>
+                    <p>Sistema de layout bidimensional para design de páginas web.</p>
+                    <div class="code-example">
+                        .container {<br>
+                        &nbsp;&nbsp;display: grid;<br>
+                        &nbsp;&nbsp;grid-template-columns: repeat(3, 1fr); <span class="code-comment">/* 3 colunas de tamanho igual */</span><br>
+                        &nbsp;&nbsp;grid-template-rows: 200px 200px; <span class="code-comment">/* 2 linhas de 200px */</span><br>
+                        &nbsp;&nbsp;gap: 20px; <span class="code-comment">/* Espaço entre células */</span><br>
+                        }
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Animações</h3>
+                    <p>CSS permite criar animações sem necessidade de JavaScript.</p>
+                    <div class="code-example">
+                        <span class="code-comment">/* Definindo a animação */</span><br>
+                        @keyframes exemplo {<br>
+                        &nbsp;&nbsp;0% { opacity: 0; }<br>
+                        &nbsp;&nbsp;100% { opacity: 1; }<br>
+                        }<br><br>
+                        
+                        <span class="code-comment">/* Aplicando a animação */</span><br>
+                        .elemento {<br>
+                        &nbsp;&nbsp;animation: exemplo 2s ease-in-out infinite alternate;<br>
+                        }
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Media Queries</h3>
+                    <p>Permitem aplicar estilos diferentes para diferentes tamanhos de tela.</p>
+                    <div class="code-example">
+                        <span class="code-comment">/* Estilos para tablets */</span><br>
+                        @media (max-width: 768px) {<br>
+                        &nbsp;&nbsp;.container {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;flex-direction: column;<br>
+                        &nbsp;&nbsp;}<br>
+                        }<br><br>
+                        
+                        <span class="code-comment">/* Estilos para mobile */</span><br>
+                        @media (max-width: 480px) {<br>
+                        &nbsp;&nbsp;.menu {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;display: none;<br>
+                        &nbsp;&nbsp;}<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-js" class="tab-content">
+                <h2>JavaScript</h2>
+                <p>JavaScript é uma linguagem de programação que permite implementar funcionalidades complexas em páginas web.</p>
+                
+                <div class="code-card">
+                    <h3>Variáveis</h3>
+                    <p>Formas de armazenar e manipular dados.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Declaração de variáveis (antigo)</span><br>
+                        var nome = "João";<br><br>
+                        
+                        <span class="code-comment">// Declaração de variáveis (moderno)</span><br>
+                        let idade = 30;<br>
+                        const PI = 3.14159;<br><br>
+
+                        <span class="code-comment">// Tipos de dados</span><br>
+                        let texto = "Hello World"; <span class="code-comment">// String</span><br>
+                        let numero = 42; <span class="code-comment">// Number</span><br>
+                        let booleano = true; <span class="code-comment">// Boolean</span><br>
+                        let array = [1, 2, 3]; <span class="code-comment">// Array</span><br>
+                        let objeto = {nome: "Maria", idade: 25}; <span class="code-comment">// Object</span><br>
+                        let nulo = null; <span class="code-comment">// Null</span><br>
+                        let indefinido = undefined; <span class="code-comment">// Undefined</span>
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Funções</h3>
+                    <p>Blocos de código reutilizáveis que realizam uma tarefa específica.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Declarando uma função</span><br>
+                        function saudacao(nome) {<br>
+                        &nbsp;&nbsp;return "Olá, " + nome + "!";<br>
+                        }<br><br>
+                        
+                        <span class="code-comment">// Chamando a função</span><br>
+                        let mensagem = saudacao("Maria");<br>
+                        console.log(mensagem); <span class="code-comment">// "Olá, Maria!"</span><br><br>
+
+                        <span class="code-comment">// Função anônima</span><br>
+                        const multiplicar = function(a, b) {<br>
+                        &nbsp;&nbsp;return a * b;<br>
+                        };<br><br>
+
+                        <span class="code-comment">// Arrow function (ES6)</span><br>
+                        const dividir = (a, b) => a / b;<br><br>
+
+                        <span class="code-comment">// Função com parâmetros padrão</span><br>
+                        function somar(a = 0, b = 0) {<br>
+                        &nbsp;&nbsp;return a + b;<br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Estruturas de Controle</h3>
+                    <p>Permitem controlar o fluxo de execução do código.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Condicional if-else</span><br>
+                        let idade = 18;<br>
+                        if (idade >= 18) {<br>
+                        &nbsp;&nbsp;console.log("Maior de idade");<br>
+                        } else {<br>
+                        &nbsp;&nbsp;console.log("Menor de idade");<br>
+                        }<br><br>
+
+                        <span class="code-comment">// Switch case</span><br>
+                        let dia = 3;<br>
+                        let nomeDia;<br>
+                        switch (dia) {<br>
+                        &nbsp;&nbsp;case 1: nomeDia = "Domingo"; break;<br>
+                        &nbsp;&nbsp;case 2: nomeDia = "Segunda"; break;<br>
+                        &nbsp;&nbsp;case 3: nomeDia = "Terça"; break;<br>
+                        &nbsp;&nbsp;default: nomeDia = "Dia inválido";<br>
+                        }<br><br>
+
+                        <span class="code-comment">// Loop for</span><br>
+                        for (let i = 0; i < 5; i++) {<br>
+                        &nbsp;&nbsp;console.log("Número: " + i);<br>
+                        }<br><br>
+
+                        <span class="code-comment">// Loop while</span><br>
+                        let contador = 0;<br>
+                        while (contador < 5) {<br>
+                        &nbsp;&nbsp;console.log(contador);<br>
+                        &nbsp;&nbsp;contador++;<br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Manipulação do DOM</h3>
+                    <p>JavaScript pode alterar conteúdo, estilo e estrutura da página.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Selecionando elementos</span><br>
+                        let elemento = document.getElementById("meuId");<br>
+                        let elementos = document.querySelectorAll(".minhaClasse");<br><br>
+
+                        <span class="code-comment">// Alterando conteúdo</span><br>
+                        elemento.textContent = "Novo texto";<br>
+                        elemento.innerHTML = "&lt;strong&gt;Texto em negrito&lt;/strong&gt;";<br><br>
+
+                        <span class="code-comment">// Alterando estilos</span><br>
+                        elemento.style.color = "blue";<br>
+                        elemento.style.backgroundColor = "#f0f0f0";<br><br>
+
+                        <span class="code-comment">// Adicionando e removendo classes</span><br>
+                        elemento.classList.add("nova-classe");<br>
+                        elemento.classList.remove("classe-antiga");<br>
+                        elemento.classList.toggle("classe-alternada");<br><br>
+
+                        <span class="code-comment">// Criando novos elementos</span><br>
+                        let novoElemento = document.createElement("div");<br>
+                        novoElemento.textContent = "Novo elemento criado!";<br>
+                        document.body.appendChild(novoElemento);
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Eventos</h3>
+                    <p>JavaScript pode responder a eventos do usuário, como cliques.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Selecionando um elemento</span><br>
+                        let botao = document.getElementById("meuBotao");<br><br>
+                        
+                        <span class="code-comment">// Adicionando um evento de clique</span><br>
+                        botao.addEventListener("click", function() {<br>
+                        &nbsp;&nbsp;alert("Botão clicado!");<br>
+                        });<br><br>
+
+                        <span class="code-comment">// Evento de teclado</span><br>
+                        document.addEventListener("keydown", function(event) {<br>
+                        &nbsp;&nbsp;console.log("Tecla pressionada: " + event.key);<br>
+                        });<br><br>
+
+                        <span class="code-comment">// Evento de formulário</span><br>
+                        let formulario = document.getElementById("meuFormulario");<br>
+                        formulario.addEventListener("submit", function(event) {<br>
+                        &nbsp;&nbsp;event.preventDefault(); <span class="code-comment">// Impede o envio padrão</span><br>
+                        &nbsp;&nbsp;console.log("Formulário enviado!");<br>
+                        });
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Arrays e Métodos</h3>
+                    <p>Arrays são usados para armazenar múltiplos valores em uma única variável.</p>
+                    <div class="code-example">
+                        <span class="code-comment">// Criando arrays</span><br>
+                        let frutas = ["maçã", "banana", "laranja"];<br>
+                        let numeros = [1, 2, 3, 4, 5];<br><br>
+
+                        <span class="code-comment">// Métodos de array</span><br>
+                        frutas.push("uva"); <span class="code-comment">// Adiciona ao final</span><br>
+                        frutas.pop(); <span class="code-comment">// Remove do final</span><br>
+                        frutas.unshift("morango"); <span class="code-comment">// Adiciona ao início</span><br>
+                        frutas.shift(); <span class="code-comment">// Remove do início</span><br><br>
+
+                        <span class="code-comment">// Iterando sobre arrays</span><br>
+                        frutas.forEach(function(fruta, index) {<br>
+                        &nbsp;&nbsp;console.log(index + ": " + fruta);<br>
+                        });<br><br>
+
+                        <span class="code-comment">// Métodos de transformação</span><br>
+                        let numerosDobrados = numeros.map(num => num * 2);<br>
+                        let numerosPares = numeros.filter(num => num % 2 === 0);<br>
+                        let soma = numeros.reduce((acc, num) => acc + num, 0);
+                    </div>
+                </div>
+            </div>
+            
+            <div id="content-python" class="tab-content">
+                <h2>Python</h2>
+                <p>Python é uma linguagem de programação de alto nível, interpretada, com sintaxe clara e concisa.</p>
+                
+                <div class="code-card">
+                    <h3>Variáveis e Tipos Básicos</h3>
+                    <p>Python tem tipagem dinâmica, não é necessário declarar o tipo de variável.</p>
+                    <div class="code-example">
+                        <span class="code-comment"># Números inteiros e de ponto flutuante</span><br>
+                        idade = 25<br>
+                        altura = 1.75<br><br>
+                        
+                        <span class="code-comment"># Strings (texto)</span><br>
+                        nome = "Ana Silva"<br>
+                        mensagem = 'Olá, mundo!'<br>
+                        multilinha = """Esta é uma<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string de múltiplas linhas"""<br><br>
+                        
+                        <span class="code-comment"># Booleanos</span><br>
+                        ativo = True<br>
+                        admin = False<br><br>
+                        
+                        <span class="code-comment"># Listas (arrays)</span><br>
+                        frutas = ["maçã", "banana", "laranja"]<br>
+                        numeros = [1, 2, 3, 4, 5]<br><br>
+
+                        <span class="code-comment"># Tuplas (imutáveis)</span><br>
+                        coordenadas = (10, 20)<br><br>
+
+                        <span class="code-comment"># Dicionários (objetos)</span><br>
+                        pessoa = {"nome": "Carlos", "idade": 30, "cidade": "São Paulo"}
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Estruturas Condicionais</h3>
+                    <p>Permitem executar diferentes blocos de código com base em condições.</p>
+                    <div class="code-example">
+                        idade = 18<br><br>
+                        
+                        if idade >= 18:<br>
+                        &nbsp;&nbsp;print("Você é maior de idade")<br>
+                        else:<br>
+                        &nbsp;&nbsp;print("Você é menor de idade")<br><br>
+                        
+                        <span class="code-comment"># Condicionais múltiplas com elif</span><br>
+                        nota = 85<br><br>
+                        
+                        if nota >= 90:<br>
+                        &nbsp;&nbsp;print("Conceito A")<br>
+                        elif nota >= 80:<br>
+                        &nbsp;&nbsp;print("Conceito B")<br>
+                        elif nota >= 70:<br>
+                        &nbsp;&nbsp;print("Conceito C")<br>
+                        else:<br>
+                        &nbsp;&nbsp;print("Conceito D")<br><br>
+
+                        <span class="code-comment"># Operadores condicionais</span><br>
+                        if idade >= 18 and idade <= 65:<br>
+                        &nbsp;&nbsp;print("Idade trabalhadora")<br>
+                        <br>
+                        if nome == "Ana" or nome == "Maria":<br>
+                        &nbsp;&nbsp;print("Nome preferido")
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Loops</h3>
+                    <p>Permitem executar um bloco de código repetidamente.</p>
+                    <div class="code-example">
+                        <span class="code-comment"># Loop for (para cada)</span><br>
+                        frutas = ["maçã", "banana", "laranja"]<br><br>
+                        
+                        for fruta in frutas:<br>
+                        &nbsp;&nbsp;print(fruta)<br><br>
+
+                        <span class="code-comment"># Loop for com range</span><br>
+                        for i in range(5):<br>
+                        &nbsp;&nbsp;print(i)  <span class="code-comment"># 0, 1, 2, 3, 4</span><br><br>
+                        
+                        for i in range(2, 6):<br>
+                        &nbsp;&nbsp;print(i)  <span class="code-comment"># 2, 3, 4, 5</span><br><br>
+                        
+                        for i in range(0, 10, 2):<br>
+                        &nbsp;&nbsp;print(i)  <span class="code-comment"># 0, 2, 4, 6, 8</span><br><br>
+                        
+                        <span class="code-comment"># Loop while (enquanto)</span><br>
+                        contador = 0<br><br>
+                        
+                        while contador < 5:<br>
+                        &nbsp;&nbsp;print(contador)<br>
+                        &nbsp;&nbsp;contador += 1  <span class="code-comment"># Equivalente a contador = contador + 1</span><br><br>
+
+                        <span class="code-comment"># Controlando loops com break e continue</span><br>
+                        for num in range(10):<br>
+                        &nbsp;&nbsp;if num == 5:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;break  <span class="code-comment"># Sai do loop</span><br>
+                        &nbsp;&nbsp;if num % 2 == 0:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;continue  <span class="code-comment"># Pula para a próxima iteração</span><br>
+                        &nbsp;&nbsp;print(num)
+                    </div>
+                </div>
+                
+                <div class="code-card">
+                    <h3>Funções</h3>
+                    <p>Blocos de código reutilizáveis que realizam uma tarefa específica.</p>
+                    <div class="code-example">
+                        <span class="code-comment"># Definindo uma função</span><br>
+                        def saudacao(nome):<br>
+                        &nbsp;&nbsp;return "Olá, " + nome + "!"<br><br>
+                        
+                        <span class="code-comment"># Chamando a função</span><br>
+                        mensagem = saudacao("Carlos")<br>
+                        print(mensagem)  <span class="code-comment"># "Olá, Carlos!"</span><br><br>
+                        
+                        <span class="code-comment"># Função com parâmetro padrão</span><br>
+                        def potencia(base, expoente=2):<br>
+                        &nbsp;&nbsp;return base ** expoente<br><br>
+                        
+                        print(potencia(3))    <span class="code-comment"># 9 (3²)</span><br>
+                        print(potencia(3, 3)) <span class="code-comment"># 27 (3³)</span><br><br>
+
+                        <span class="code-comment"># Função com múltiplos retornos</span><br>
+                        def operacoes(a, b):<br>
+                        &nbsp;&nbsp;soma = a + b<br>
+                        &nbsp;&nbsp;diferenca = a - b<br>
+                        &nbsp;&nbsp;produto = a * b<br>
+                        &nbsp;&nbsp;return soma, diferenca, produto<br><br>
+
+                        resultado = operacoes(10, 5)<br>
+                        print(resultado)  <span class="code-comment"># (15, 5, 50)</span><br><br>
+
+                        <span class="code-comment"># Função com argumentos arbitrários</span><br>
+                        def soma_tudo(*numeros):<br>
+                        &nbsp;&nbsp;total = 0<br>
+                        &nbsp;&nbsp;for num in numeros:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;total += num<br>
+                        &nbsp;&nbsp;return total<br><br>
+
+                        print(soma_tudo(1, 2, 3, 4, 5))  <span class="code-comment"># 15</span>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>Manipulação de Arquivos</h3>
+                    <p>Python oferece formas simples de ler e escrever em arquivos.</p>
+                    <div class="code-example">
+                        <span class="code-comment"># Escrevendo em um arquivo</span><br>
+                        with open("arquivo.txt", "w") as arquivo:<br>
+                        &nbsp;&nbsp;arquivo.write("Olá, mundo!\n")<br>
+                        &nbsp;&nbsp;arquivo.write("Esta é a segunda linha\n")<br><br>
+
+                        <span class="code-comment"># Lendo de um arquivo</span><br>
+                        with open("arquivo.txt", "r") as arquivo:<br>
+                        &nbsp;&nbsp;conteudo = arquivo.read()<br>
+                        &nbsp;&nbsp;print(conteudo)<br><br>
+
+                        <span class="code-comment"># Lendo linha por linha</span><br>
+                        with open("arquivo.txt", "r") as arquivo:<br>
+                        &nbsp;&nbsp;for linha in arquivo:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;print(linha.strip())  <span class="code-comment"># strip() remove quebras de linha</span><br><br>
+
+                        <span class="code-comment"># Adicionando conteúdo a um arquivo existente</span><br>
+                        with open("arquivo.txt", "a") as arquivo:<br>
+                        &nbsp;&nbsp;arquivo.write("Nova linha adicionada\n")
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-sql" class="tab-content">
+                <h2>SQL - Linguagem de Consulta Estruturada</h2>
+                <p>SQL é usada para gerenciar e manipular bancos de dados relacionais.</p>
+                
+                <div class="code-card">
+                    <h3>CREATE TABLE</h3>
+                    <p>Cria uma nova tabela no banco de dados.</p>
+                    <div class="code-example">
+                        CREATE TABLE usuarios (<br>
+                        &nbsp;&nbsp;id INT PRIMARY KEY AUTO_INCREMENT,<br>
+                        &nbsp;&nbsp;nome VARCHAR(100) NOT NULL,<br>
+                        &nbsp;&nbsp;email VARCHAR(100) UNIQUE NOT NULL,<br>
+                        &nbsp;&nbsp;idade INT,<br>
+                        &nbsp;&nbsp;data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP<br>
+                        );
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>INSERT</h3>
+                    <p>Insere novos registros em uma tabela.</p>
+                    <div class="code-example">
+                        <span class="code-comment">-- Inserindo um único registro</span><br>
+                        INSERT INTO usuarios (nome, email, idade)<br>
+                        VALUES ('João Silva', 'joao@email.com', 30);<br><br>
+
+                        <span class="code-comment">-- Inserindo múltiplos registros</span><br>
+                        INSERT INTO usuarios (nome, email, idade) VALUES<br>
+                        &nbsp;&nbsp;('Maria Santos', 'maria@email.com', 25),<br>
+                        &nbsp;&nbsp;('Pedro Alves', 'pedro@email.com', 35),<br>
+                        &nbsp;&nbsp;('Ana Costa', 'ana@email.com', 28);
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>SELECT</h3>
+                    <p>Recupera dados de uma ou mais tabelas.</p>
+                    <div class="code-example">
+                        <span class="code-comment">-- Selecionando todas as colunas</span><br>
+                        SELECT * FROM usuarios;<br><br>
+
+                        <span class="code-comment">-- Selecionando colunas específicas</span><br>
+                        SELECT nome, email FROM usuarios;<br><br>
+
+                        <span class="code-comment">-- Com condição WHERE</span><br>
+                        SELECT * FROM usuarios WHERE idade > 25;<br><br>
+
+                        <span class="code-comment">-- Ordenando resultados</span><br>
+                        SELECT * FROM usuarios ORDER BY nome ASC;<br>
+                        SELECT * FROM usuarios ORDER BY idade DESC;<br><br>
+
+                        <span class="code-comment">-- Limitando número de resultados</span><br>
+                        SELECT * FROM usuarios LIMIT 10;
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>UPDATE</h3>
+                    <p>Atualiza registros existentes em uma tabela.</p>
+                    <div class="code-example">
+                        <span class="code-comment">-- Atualizando um registro</span><br>
+                        UPDATE usuarios<br>
+                        SET idade = 31, email = 'joao.novo@email.com'<br>
+                        WHERE id = 1;<br><br>
+
+                        <span class="code-comment">-- Atualizando múltiplos registros</span><br>
+                        UPDATE usuarios<br>
+                        SET data_criacao = CURRENT_TIMESTAMP<br>
+                        WHERE data_criacao IS NULL;
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>DELETE</h3>
+                    <p>Exclui registros de uma tabela.</p>
+                    <div class="code-example">
+                        <span class="code-comment">-- Excluindo um registro específico</span><br>
+                        DELETE FROM usuarios WHERE id = 5;<br><br>
+
+                        <span class="code-comment">-- Excluindo com condição</span><br>
+                        DELETE FROM usuarios WHERE idade < 18;<br><br>
+
+                        <span class="code-comment">-- CUIDADO: Excluindo todos os registros</span><br>
+                        DELETE FROM usuarios;
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <h3>JOIN</h3>
+                    <p>Combina registros de duas ou mais tabelas com base em relacionamentos.</p>
+                    <div class="code-example">
+                        <span class="code-comment">-- Criando tabela de pedidos para exemplo</span><br>
+                        CREATE TABLE pedidos (<br>
+                        &nbsp;&nbsp;id INT PRIMARY KEY AUTO_INCREMENT,<br>
+                        &nbsp;&nbsp;usuario_id INT,<br>
+                        &nbsp;&nbsp;produto VARCHAR(100),<br>
+                        &nbsp;&nbsp;valor DECIMAL(10,2),<br>
+                        &nbsp;&nbsp;data_pedido DATE,<br>
+                        &nbsp;&nbsp;FOREIGN KEY (usuario_id) REFERENCES usuarios(id)<br>
+                        );<br><br>
+
+                        <span class="code-comment">-- INNER JOIN (apenas registros com correspondência)</span><br>
+                        SELECT usuarios.nome, pedidos.produto, pedidos.valor<br>
+                        FROM usuarios<br>
+                        INNER JOIN pedidos ON usuarios.id = pedidos.usuario_id;<br><br>
+
+                        <span class="code-comment">-- LEFT JOIN (todos os registros da esquerda)</span><br>
+                        SELECT usuarios.nome, pedidos.produto, pedidos.valor<br>
+                        FROM usuarios<br>
+                        LEFT JOIN pedidos ON usuarios.id = pedidos.usuario_id;<br><br>
+
+                        <span class="code-comment">-- RIGHT JOIN (todos os registros da direita)</span><br>
+                        SELECT usuarios.nome, pedidos.produto, pedidos.valor<br>
+                        FROM usuarios<br>
+                        RIGHT JOIN pedidos ON usuarios.id = pedidos.usuario_id;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Aprendendo a codar &copy; 2023 - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Funcionalidade do botão de tema escuro/claro
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Verificar se há uma preferência salva
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.classList.add(savedTheme);
+            updateToggleButton();
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Salvar preferência
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                localStorage.removeItem('theme');
+            }
+            
+            updateToggleButton();
+        });
+        
+        function updateToggleButton() {
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+        }
+    </script>
+</body>
+</html>
