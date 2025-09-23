@@ -137,11 +137,13 @@
             animation: fadeIn 0.5s ease;
         }
         
+        #tab-home:checked ~ #content-home,
         #tab-html:checked ~ #content-html,
         #tab-css:checked ~ #content-css,
         #tab-js:checked ~ #content-js,
         #tab-python:checked ~ #content-python,
-        #tab-sql:checked ~ #content-sql {
+        #tab-sql:checked ~ #content-sql,
+        #tab-about:checked ~ #content-about {
             display: block;
         }
         
@@ -214,6 +216,91 @@
             color: var(--footer-text);
         }
         
+        /* Estilos para a página inicial */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .welcome-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .welcome-section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .language-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .language-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .language-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .language-card p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .language-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Estilos para a página sobre */
+        .about-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .about-section p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .author-info {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .author-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
         /* Responsividade */
         @media (max-width: 768px) {
             .tab-label {
@@ -228,6 +315,10 @@
             .code-card {
                 padding: 1rem;
             }
+            
+            .language-cards {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -240,7 +331,10 @@
     
     <div class="container">
         <div class="tabs">
-            <input type="radio" id="tab-html" name="tabs" checked>
+            <input type="radio" id="tab-home" name="tabs" checked>
+            <label for="tab-home" class="tab-label">Início</label>
+            
+            <input type="radio" id="tab-html" name="tabs">
             <label for="tab-html" class="tab-label">HTML</label>
             
             <input type="radio" id="tab-css" name="tabs">
@@ -255,6 +349,57 @@
             <input type="radio" id="tab-sql" name="tabs">
             <label for="tab-sql" class="tab-label">SQL</label>
             
+            <input type="radio" id="tab-about" name="tabs">
+            <label for="tab-about" class="tab-label">Sobre</label>
+            
+            <!-- Página Inicial -->
+            <div id="content-home" class="tab-content">
+                <div class="welcome-section">
+                    <h2>Bem-vindo ao Aprendendo a Codar!</h2>
+                    <p>Este é um guia completo para iniciantes que desejam aprender as principais linguagens de programação e desenvolvimento web. Aqui você encontrará exemplos práticos, explicações detalhadas e recursos para começar sua jornada no mundo da programação.</p>
+                </div>
+                
+                <h2 style="text-align: center; margin-bottom: 2rem;">Linguagens Disponíveis</h2>
+                
+                <div class="language-cards">
+                    <div class="language-card">
+                        <div class="language-icon">🌐</div>
+                        <h3>HTML</h3>
+                        <p>HTML (HyperText Markup Language) é a linguagem fundamental para criar a estrutura de páginas web. Com HTML, você define elementos como títulos, parágrafos, imagens e links.</p>
+                        <p><strong>Uso principal:</strong> Estruturação de conteúdo web</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <div class="language-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p>CSS (Cascading Style Sheets) é usado para estilizar páginas web, controlando layout, cores, fontes e outros aspectos visuais. CSS transforma HTML básico em designs atraentes.</p>
+                        <p><strong>Uso principal:</strong> Estilização e design web</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <div class="language-icon">⚡</div>
+                        <h3>JavaScript</h3>
+                        <p>JavaScript é uma linguagem de programação que adiciona interatividade às páginas web. Com JS, você pode criar animações, validar formulários e muito mais.</p>
+                        <p><strong>Uso principal:</strong> Interatividade em páginas web</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <div class="language-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p>Python é uma linguagem versátil e de fácil aprendizado, usada em desenvolvimento web, análise de dados, inteligência artificial e automação.</p>
+                        <p><strong>Uso principal:</strong> Desenvolvimento geral e ciência de dados</p>
+                    </div>
+                    
+                    <div class="language-card">
+                        <div class="language-icon">🗃️</div>
+                        <h3>SQL</h3>
+                        <p>SQL (Structured Query Language) é a linguagem padrão para gerenciar bancos de dados relacionais. Com SQL, você pode consultar, inserir, atualizar e excluir dados.</p>
+                        <p><strong>Uso principal:</strong> Gerenciamento de bancos de dados</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conteúdo HTML (mantido igual) -->
             <div id="content-html" class="tab-content">
                 <h2>HTML - Linguagem de Marcação de Hipertexto</h2>
                 <p>HTML é a base de toda página web, utilizada para estruturar o conteúdo.</p>
@@ -340,6 +485,7 @@
                 </div>
             </div>
             
+            <!-- Conteúdo CSS (mantido igual) -->
             <div id="content-css" class="tab-content">
                 <h2>CSS - Folhas de Estilo em Cascata</h2>
                 <p>CSS é usado para estilizar e layout páginas web - desde cores e fontes até layouts complexos.</p>
@@ -463,6 +609,7 @@
                 </div>
             </div>
             
+            <!-- Conteúdo JavaScript (mantido igual) -->
             <div id="content-js" class="tab-content">
                 <h2>JavaScript</h2>
                 <p>JavaScript é uma linguagem de programação que permite implementar funcionalidades complexas em páginas web.</p>
@@ -634,6 +781,7 @@
                 </div>
             </div>
             
+            <!-- Conteúdo Python (mantido igual) -->
             <div id="content-python" class="tab-content">
                 <h2>Python</h2>
                 <p>Python é uma linguagem de programação de alto nível, interpretada, com sintaxe clara e concisa.</p>
@@ -803,6 +951,7 @@
                 </div>
             </div>
 
+            <!-- Conteúdo SQL (mantido igual) -->
             <div id="content-sql" class="tab-content">
                 <h2>SQL - Linguagem de Consulta Estruturada</h2>
                 <p>SQL é usada para gerenciar e manipular bancos de dados relacionais.</p>
@@ -921,11 +1070,30 @@
                     </div>
                 </div>
             </div>
+            
+            <!-- Página Sobre -->
+            <div id="content-about" class="tab-content">
+                <div class="about-section">
+                    <h2>Sobre o Projeto</h2>
+                    <p>O "Aprendendo a Codar" é uma iniciativa educacional desenvolvida para auxiliar iniciantes no mundo da programação. Este projeto visa fornecer uma introdução clara e acessível às principais linguagens de programação e tecnologias web.</p>
+                    
+                    <p>Através de exemplos práticos e explicações detalhadas, os usuários podem aprender conceitos fundamentais de HTML, CSS, JavaScript, Python e SQL - linguagens essenciais para qualquer pessoa que deseje ingressar na área de tecnologia.</p>
+                    
+                    <p>O projeto foi cuidadosamente estruturado para oferecer uma experiência de aprendizado progressiva, começando com conceitos básicos e avançando gradualmente para tópicos mais complexos.</p>
+                    
+                    <div class="author-info">
+                        <h3>Autor</h3>
+                        <p><strong>André Gustavo</strong></p>
+                        <p>Este código faz parte de uma atividade para o curso de TI do Senac.</p>
+                        <p>O objetivo é demonstrar habilidades em desenvolvimento web e criação de materiais educacionais para o ensino de programação.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     
     <footer>
-        <p>Aprendendo a codar &copy; 2023 - Todos os direitos reservados</p>
+        <p>Aprendendo a codar &copy; 2025 - Todos os direitos reservados</p>
     </footer>
 
     <script>
